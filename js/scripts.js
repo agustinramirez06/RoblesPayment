@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   async function loadEmpresasFromCSV() {
-    const csvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQmq-hn5gkCa4V5Aw_J8Kwux0lRdR5NGS4mxx5FIkYHNm-_tm8aQSWCBWD3_bD7Sz6dJ0AmyuDKz2RV/pub?gid=0&single=true&output=csv';
+    const csvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRkdnumRZ8zA_9euMHIsZ9BTjNReAg4sF6DDl_Y-MVpwi_8EBebPBJ8JsBaEWE8uoRt7CD6nNT4ixb6/pub?output=csv';
     try {
       const response = await fetch(csvUrl);
       if (!response.ok) {
@@ -129,14 +129,14 @@ document.addEventListener('DOMContentLoaded', function() {
         }
       }
 
-      const empresasVigentes = empresas.filter(emp => emp.vigente && emp.vigente.toLowerCase() === 'si');
+      const empresasVigentes = empresas.filter(emp => emp.Vigente && emp.Vigente.toLowerCase() === 'x');
 
       const empresaSelect = document.getElementById('empresa');
       empresaSelect.innerHTML = '<option value="">Seleccione la empresa a pagar</option>';
 
       empresasVigentes.forEach(emp => {
         const option = document.createElement('option');
-        option.value = emp.ID_Empresa;
+        option.value = emp.id;
         option.textContent = emp.Nombre;
         empresaSelect.appendChild(option);
       });
